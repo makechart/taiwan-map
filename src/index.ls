@@ -2,7 +2,7 @@ module.exports =
   pkg:
     name: 'taiwan-map', version: '0.0.1'
     # lite: 不帶 d3 的 base. 補間改用 chart.anim, 可以逐格錄影 ( 見 @plotdb/chart utils/anim )
-    extend: {name: "@makechart/base", path: "lite/index.html"}
+    extend: {name: "@makechart/base", version: "^0.2.2", path: "lite/index.html"}
     # pdmaptw 用 d3-geo ( 投影 / path ) 與 d3-selection, 依相依順序載入, 不需要 d3 core
     dependencies: [
     * name: \topojson-client, version: "3.1.0", path: "dist/topojson-client.min.js", async: false
