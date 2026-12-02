@@ -126,6 +126,9 @@ mod = ({ctx, data, manager, cls}) ->
     len = pal.length
 
     @use-color = @binding.color?
+    # palette 要在圖例之前 set: 圖例 ( 類別依資料出現的順序 ) 先拿色, 地圖照地理順序畫.
+    # 之後才 set 的話, 換 palette 時 reset 掉圖例分到的, 顏色就跟著畫了幾次而變
+    @tint.set @cfg.palette
 
     if @use-color =>
       unit = (if @binding.color.unit => that else '')
@@ -147,7 +150,6 @@ mod = ({ctx, data, manager, cls}) ->
       @tint.mode chart.utils.tint.mode.ordinal
       ticks = Array.from(new Set(@data.map -> it.cat)).map -> {key: it, text: it}
       @legend.data ticks
-    @tint.set @cfg.palette
 
     @obj.fit {node: @g, box: @layout.get-box(\view)}
 
